@@ -1,57 +1,66 @@
 @import url("https://fonts.googleapis.com/css?family=Roboto+Condensed:300");
+
+:root {
+  --clock-size: 86px;
+  --clock-color: rgba(12, 229, 48, 0.89);
+  --transition-speed: 300ms;
+}
+
 body {
   text-align: center;
-  color: rgba(12, 229, 48, 0.89);
+  color: var(--clock-color);
   font-family: 'Roboto Condensed', sans-serif;
   font-weight: 300;
   overflow: hidden;
   background-size: cover;
   background-color: black;
+  margin: 0;
 }
 
-
 .column,
+
 .colon {
   display: inline-block;
   vertical-align: top;
-  font-size: 86px;
-  line-height: 86px;
+  font-size: var(--clock-size);
+  line-height: var(--clock-size);
+  will-change: transform;
 }
 
 .column {
-  -webkit-transition: -webkit-transform 300ms;
-  transition: -webkit-transform 300ms;
-  transition: transform 300ms;
-  transition: transform 300ms, -webkit-transform 300ms;
+  -webkit-transition: -webkit-transform var(--transition-speed) ease-in-out;
+  transition: transform var(--transition-speed) ease-in-out;
 }
 
 .colon {
-  -webkit-transition: -webkit-transform 300ms;
-  transition: -webkit-transform 300ms;
-  transition: transform 300ms;
-  transition: transform 300ms, -webkit-transform 300ms;
-  -webkit-transform: translateY(calc(50vh - 43px));
-          transform: translateY(calc(50vh - 43px));
+  -webkit-transform: translateY(calc(50vh - (var(--clock-size) / 2)));
+          transform: translateY(calc(50vh - (var(--clock-size) / 2)));
 }
+
+
 .colon:after {
   content: ':';
 }
 
 .num {
-  -webkit-transition: opacity 500ms, text-shadow 100ms;
-  transition: opacity 500ms, text-shadow 100ms;
+  transition: opacity 500ms ease, text-shadow 100ms ease;
   opacity: 0.025;
 }
+
 .num.visible {
   opacity: 1.0;
   text-shadow: 1px 1px 0px #336699;
 }
+
 .num.close {
   opacity: 0.35;
 }
+
 .num.far {
   opacity: 0.15;
 }
+
 .num.distant {
   opacity: 0.1;
 }
+
